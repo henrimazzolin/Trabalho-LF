@@ -57,6 +57,13 @@ slides.forEach((slide, index) => {
   ui.menuNav.append(button);
 });
 
+document.querySelectorAll('.question-image-placeholder img').forEach((image) => {
+  const box = image.parentElement;
+  if (image.complete && image.naturalWidth) box.classList.add('has-image');
+  image.addEventListener('load', () => box.classList.add('has-image'));
+  image.addEventListener('error', () => image.remove());
+});
+
 ui.prev.addEventListener('click', () => move(-1));
 ui.next.addEventListener('click', () => move(1));
 document.querySelector('#menuButton').addEventListener('click', () => ui.menu.showModal());
